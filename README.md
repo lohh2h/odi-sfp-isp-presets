@@ -34,7 +34,7 @@ Projeto comunitário que traz uma **interface Web moderna, responsiva e em Portu
 ![Tela de Login](docs/preview_login.png)
 
 ### Mapa de Rede
-![Mapa de Rede](docs/preview_network_map.png)
+![Mapa de Rede](docs/network_map_v2.png)
 
 ### Painel de Status (IPv4 / IPv6 & 2.5G / SerDes)
 ![Status](docs/preview_status.png)
