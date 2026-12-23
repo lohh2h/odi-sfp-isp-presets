@@ -1,14 +1,30 @@
-# ODI SFP Stick — Presets de Operadoras da Comunidade
+# ODI SFP Stick — Interface Customizada & Presets da Comunidade
 
-Repositório comunitário de presets GPON/XPON (VLAN, Prioridade, Multicast, PPPoE/IPoE/Bridge, MTU e Modo OLT) para a interface Web do **ODI DFP-34X-2C2 SFP Stick**.
+Repositório comunitário de presets GPON/XPON (VLAN, Prioridade, Multicast, PPPoE/IPoE/Bridge, MTU e Modo OLT) e customizações da interface Web para o **ODI DFP-34X-2C2 SFP Stick**.
+
+> **Nota sobre o projeto:** Esta interface é baseada na imagem de firmware open-source **[ODI-OSS (AndreZiviani/odi-oss)](https://github.com/AndreZiviani/odi-oss)**, sobre a qual foram feitas alterações visuais completas e a inclusão de novos recursos para facilitar a configuração no dia a dia.
+
+## Alterações e Recursos Incluídos
+- **Nova Interface Web (Tema Escuro / Claro):** layout moderno inspirado em roteadores TP-Link, totalmente responsivo (desktop, tablet e celular).
+- **Suporte a Português (PT-BR) e Inglês (EN):** troca instantânea de idioma com persistência.
+- **Mapa de Rede Interativo:** visualização de status GPON (O5/O3/LOS), animação de tráfego (Download/Upload) e acesso rápido às VLANs, Host SFP, Telefonia e Slots Flash.
+- **Varredura de VLANs OLT (OMCI):** modal dedicado para escanear, renomear e aplicar VLANs detectadas na OLT.
+- **Presets de Operadoras da Comunidade:** perfis prontos (Vivo 1/2, Oi Fibra / V.tal, TIM, Claro, Regional) sincronizáveis diretamente com este repositório GitHub.
+- **Configuração Avançada Completa:** XPON Registration, OMCI Capability, GPON CTC (LOID), Serviços OLT, Topologia OMCI, Navegador MIB, DNS predefinidos IPv4/IPv6 (Cloudflare, Google, Quad9, AdGuard, OpenDNS) e gerenciamento Dual-Slot / Modo Seguro.
 
 ## Visual da Interface
 
-### Mapa de Rede (Tema Escuro)
+### Mapa de Rede
 ![Mapa de Rede](docs/preview_network_map.png)
 
-### Configuração WAN XPON & Presets
+### Painel de Status (IPv4 / IPv6 & 2.5G / SerDes)
+![Status](docs/preview_status.png)
+
+### Configuração WAN XPON
 ![WAN XPON](docs/preview_xpon_wan.png)
+
+### Presets de Operadoras da Comunidade
+![Presets](docs/preview_presets.png)
 
 ## Como sincronizar na interface do SFP Stick
 Na interface Web do stick, acesse **Avançado → Rede → WAN XPON** e clique em **↻ Sincronizar GitHub**.
@@ -35,5 +51,4 @@ Os novos presets são baixados diretamente de:
 ```
 
 ## Créditos
-- Este projeto é baseado na imagem de firmware open-source **ODI-OSS** para o **ODI DFP-34X-2C2 GPON SFP Stick** (Linux 6.18, drivers e userland próprios).
-- Repositório oficial do firmware base: **[AndreZiviani/odi-oss](https://github.com/AndreZiviani/odi-oss)**
+- Firmware base open-source **ODI-OSS** para o **ODI DFP-34X-2C2 GPON SFP Stick** (Linux 6.18, drivers e userland próprios): **[AndreZiviani/odi-oss](https://github.com/AndreZiviani/odi-oss)**
