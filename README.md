@@ -33,3 +33,7 @@ Os novos presets são baixados diretamente de:
   "olt": "Standard ITU-T G.988"
 }
 ```
+
+## Créditos
+- Este projeto é baseado na imagem de firmware open-source **ODI-OSS** para o **ODI DFP-34X-2C2 GPON SFP Stick** (Linux 6.18, drivers e userland próprios).
+- Repositório oficial do firmware base: **[AndreZiviani/odi-oss](https://github.com/AndreZiviani/odi-oss)**
