@@ -24,8 +24,6 @@ Repositório comunitário de presets GPON/XPON (VLAN, Prioridade, Multicast, PPP
 ![WAN XPON](docs/preview_xpon_wan.png)
 
 ### Presets de Operadoras da Comunidade
-![Logos Operadoras](docs/preview_presets_logos.png)
-
 ![Presets](docs/preview_presets.png)
 
 ## Como sincronizar na interface do SFP Stick
