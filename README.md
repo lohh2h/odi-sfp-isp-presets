@@ -1,3 +1,7 @@
+<p align="center">
+  <strong>🇧🇷 Português</strong> &nbsp;|&nbsp; <a href="README.en.md">🇺🇸 English</a>
+</p>
+
 # ODI SFP Stick — Interface Web Customizada & Presets da Comunidade
 
 Projeto comunitário que traz uma **interface Web moderna, responsiva e em Português/Inglês** junto com um **catálogo colaborativo de presets de operadoras GPON/XPON** (VLAN, Prioridade, Multicast, PPPoE/IPoE/Bridge, MTU, Modo OLT e DNS) para o módulo **ODI DFP-34X-2C2 SFP Stick**.
