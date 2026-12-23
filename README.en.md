@@ -34,7 +34,7 @@ A community-driven project providing a **modern, responsive Web UI (Portuguese &
 ![Login Page](docs/preview_login.png)
 
 ### Network Map
-![Network Map](docs/preview_network_map.png)
+![Network Map](docs/network_map_v2.png)
 
 ### Status Dashboard (IPv4 / IPv6 & 2.5G / SerDes)
 ![Status](docs/preview_status.png)
