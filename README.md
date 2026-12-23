@@ -21,7 +21,7 @@ Repositório comunitário de presets GPON/XPON (VLAN, Prioridade, Multicast, PPP
 ![Status](docs/preview_status.png)
 
 ### Configuração WAN XPON
-![WAN XPON](docs/preview_xpon_wan.png)
+![WAN XPON](docs/xpon_wan_clean.png)
 
 ### Presets de Operadoras da Comunidade
 ![Presets](docs/preview_presets.png)
