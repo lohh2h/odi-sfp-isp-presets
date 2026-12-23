@@ -1,6 +1,14 @@
 # ODI SFP Stick — Presets de Operadoras da Comunidade
 
-Repositório comunitário de presets GPON/XPON (VLAN, Prioridade, Multicast, PPPoE/IPoE/Bridge, MTU e Modo OLT) para o **ODI DFP-34X-2C2 SFP Stick**.
+Repositório comunitário de presets GPON/XPON (VLAN, Prioridade, Multicast, PPPoE/IPoE/Bridge, MTU e Modo OLT) para a interface Web do **ODI DFP-34X-2C2 SFP Stick**.
+
+## Visual da Interface
+
+### Mapa de Rede (Tema Escuro)
+![Mapa de Rede](docs/preview_network_map.png)
+
+### Configuração WAN XPON & Presets
+![WAN XPON](docs/preview_xpon_wan.png)
 
 ## Como sincronizar na interface do SFP Stick
 Na interface Web do stick, acesse **Avançado → Rede → WAN XPON** e clique em **↻ Sincronizar GitHub**.
