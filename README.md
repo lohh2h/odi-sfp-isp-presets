@@ -1,5 +1,7 @@
 <p align="center">
-  <strong>🇧🇷 Português</strong> &nbsp;|&nbsp; <a href="README.en.md">🇺🇸 English</a>
+  <a href="README.md" title="Português"><img src="https://flagcdn.com/32x24/br.png" alt="BR" width="32" height="24"></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="README.en.md" title="English"><img src="https://flagcdn.com/32x24/us.png" alt="US" width="32" height="24"></a>
 </p>
 
 # ODI SFP Stick — Interface Web Customizada & Presets da Comunidade
