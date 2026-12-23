@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="pt" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar — ODI DFP-34X-2C2</title>
+<style>
+  :root {
+    --bg-deep: #040d11;
+    --card-bg: #ffffff;
+    --card-fg: #1d2b32;
+    --card-muted: #62737c;
+    --card-border: #dce4e8;
+    --input-bg: #f6f9fa;
+    --accent: #18b7a5;
+    --accent-hover: #139f8f;
+    --glow: #4acbd6;
+  }
+  html[data-theme="dark"] {
+    --card-bg: #111c22;
+    --card-fg: #e7f0f3;
+    --card-muted: #8fa3ad;
+    --card-border: #23353f;
+    --input-bg: #0b1318;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: #e7f0f3;
+    background: var(--bg-deep);
+    overflow-x: hidden;
+  }
+
+  /* Fundo óptico estilo Omada (arcos de luz sutis em SVG + gradiente profundo) */
+  .stage {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px clamp(24px, 7vw, 110px);
+    background:
+      radial-gradient(ellipse 80% 55% at 42% 50%, rgba(24, 183, 165, 0.14) 0%, rgba(4, 13, 17, 0) 70%),
+      radial-gradient(ellipse 60% 40% at 42% 88%, rgba(74, 203, 214, 0.10) 0%, rgba(4, 13, 17, 0) 65%),
+      linear-gradient(180deg, #03090c 0%, #07161c 52%, #030a0e 100%);
+    overflow: hidden;
+  }
+
+  .bg-arcs {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Topo discreto (Idioma + Tema) */
+  .top-utils {
+    position: fixed;
+    top: 18px;
+    right: 24px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .util-sel, .util-btn {
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(11, 22, 28, 0.72);
+    color: #dbe8ed;
+    font-size: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+  .util-btn:hover, .util-sel:hover { border-color: rgba(74, 203, 214, 0.55); }
+
+  /* Lado esquerdo: assinatura limpa do hardware (estilo Omada Wi-Fi 7) */
+  .hero {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-right: 40px;
+    user-select: none;
+  }
+  .hero-title {
+    font-size: clamp(34px, 4.4vw, 58px);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #eef7f9;
+    margin: 0;
+    text-shadow: 0 0 28px rgba(74, 203, 214, 0.28);
+  }
+  .hero-sub {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: rgba(185, 222, 230, 0.68);
+    font-weight: 500;
+  }
+  .led-pill {
+    margin-top: 38px;
+    width: 6px;
+    height: 22px;
+    border-radius: 999px;
+    background: #d8fffa;
+    box-shadow: 0 0 10px #4acbd6, 0 0 24px rgba(74, 203, 214, 0.85);
+    animation: ledPulse 3.2s ease-in-out infinite;
+  }
+  @keyframes ledPulse {
+    0%, 100% { opacity: 0.75; box-shadow: 0 0 8px #4acbd6, 0 0 18px rgba(74, 203, 214, 0.65); }
+    50%      { opacity: 1;    box-shadow: 0 0 14px #7cffeb, 0 0 32px rgba(74, 203, 214, 0.95); }
+  }
+
+  /* Card de Login à direita (estilo Omada limpo e corporativo) */
+  .login-card {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 372px;
+    background: var(--card-bg);
+    color: var(--card-fg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 32px 30px 26px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  }
+
+  .brand-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  .brand-model {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--card-muted);
+    letter-spacing: 0.4px;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+  .field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .field-ico {
+    position: absolute;
+    left: 11px;
+    width: 15px;
+    height: 15px;
+    color: var(--card-muted);
+    pointer-events: none;
+  }
+  .field input {
+    width: 100%;
+    height: 38px;
+    padding: 0 36px 0 34px;
+    border-radius: 5px;
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    color: var(--card-fg);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .field input:focus {
+    border-color: var(--accent);
+  }
+  .eye-btn {
+    position: absolute;
+    right: 8px;
+    background: transparent;
+    border: 0;
+    color: var(--card-muted);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+  }
+  .eye-btn:hover { color: var(--card-fg); }
+
+  .row-opts {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 0 18px;
+    font-size: 12px;
+    color: var(--card-muted);
+  }
+  .chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .chk input { accent-color: var(--accent); margin: 0; }
+  .link-btn {
+    background: transparent;
+    border: 0;
+    color: var(--accent);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 0;
+  }
+  .link-btn:hover { text-decoration: underline; }
+
+  .submit-btn {
+    width: 100%;
+    height: 38px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .submit-btn:hover { background: var(--accent-hover); }
+
+  .err-msg {
+    min-height: 18px;
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: #ef5350;
+    text-align: center;
+  }
+
+  .safe-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 5px;
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--card-muted);
+  }
+  .safe-box[hidden] { display: none; }
+
+  .foot-meta {
+    position: fixed;
+    left: 24px;
+    right: 24px;
+    bottom: 14px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: rgba(190, 215, 224, 0.5);
+    pointer-events: none;
+  }
+
+  @media (max-width: 860px) {
+    .stage { flex-direction: column; justify-content: center; gap: 28px; padding: 64px 18px 48px; }
+    .hero { flex: none; padding-right: 0; }
+    .led-pill { display: none; }
+    .foot-meta { justify-content: center; }
+    .foot-meta span:last-child { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="top-utils">
+    <select id="login-lang" class="util-sel" aria-label="Idioma">
+      <option value="pt">Português</option>
+      <option value="en">English</option>
+    </select>
+    <button type="button" id="login-theme" class="util-btn">Claro</button>
+  </div>
+
+  <div class="stage">
+    <!-- Arcos ópticos suaves no fundo -->
+    <svg class="bg-arcs" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="arcTop" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4acbd6" stop-opacity="0"/>
+          <stop offset="35%" stop-color="#4acbd6" stop-opacity="0.55"/>
+          <stop offset="55%" stop-color="#b8fff8" stop-opacity="0.75"/>
+          <stop offset="85%" stop-color="#4acbd6" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#4acbd6" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="arcBot" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#18b7a5" stop-opacity="0"/>
+          <stop offset="40%" stop-color="#7ef2e6" stop-opacity="0.5"/>
+          <stop offset="65%" stop-color="#18b7a5" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#18b7a5" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="10" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path d="M 60 40 Q 560 420 1160 120" fill="none" stroke="url(#arcTop)" stroke-width="3" filter="url(#softGlow)"/>
+      <path d="M 100 70 Q 560 435 1130 145" fill="none" stroke="url(#arcTop)" stroke-width="1.2" opacity="0.6"/>
+      <path d="M 220 790 Q 560 410 920 790" fill="none" stroke="url(#arcBot)" stroke-width="2.6" filter="url(#softGlow)"/>
+      <path d="M 260 795 Q 560 445 880 795" fill="none" stroke="url(#arcBot)" stroke-width="1" opacity="0.55"/>
+    </svg>
+
+    <!-- Assinatura esquerda -->
+    <div class="hero">
+      <h1 class="hero-title">GPON SFP</h1>
+      <p class="hero-sub">ODI DFP-34X-2C2 &nbsp;·&nbsp; 2.5G XPON</p>
+      <div class="led-pill" title="Optical Link"></div>
+    </div>
+
+    <!-- Card de Login -->
+    <main class="login-card">
+      <div class="brand-head">
+        <svg viewBox="0 0 112 38" width="96" height="32" aria-label="ODI">
+          <path d="M 24 6 C 34 6, 42 18, 42 26 C 42 33, 34 36, 24 36 C 14 36, 6 33, 6 26 C 6 18, 14 6, 24 6 Z M 24 14 C 19 14, 14.5 21, 14.5 25.5 C 14.5 28.5, 19 29.5, 24 29.5 C 29 29.5, 33.5 28.5, 33.5 25.5 C 33.5 21, 29 14, 24 14 Z" fill="#18b7a5" fill-rule="evenodd"/>
+          <path d="M 52 7 H 67 C 77 7, 83 13, 83 21.5 C 83 30, 77 35.5, 67 35.5 H 52 Z M 60.5 14 V 28.5 H 66.5 C 71.5 28.5, 74.5 25.5, 74.5 21.2 C 74.5 17, 71.5 14, 66.5 14 Z" fill="currentColor" fill-rule="evenodd"/>
+          <rect x="92" y="7"    width="12" height="2.2" rx="1" fill="#18b7a5"/>
+          <rect x="92" y="11"   width="12" height="2.2" rx="1" fill="#18b7a5"/>
+          <rect x="92" y="15"   width="12" height="2.2" rx="1" fill="#18b7a5"/>
+          <rect x="92" y="19"   width="12" height="2.2" rx="1" fill="#18b7a5"/>
+          <rect x="92" y="23.5" width="12" height="12"  rx="1.2" fill="currentColor" opacity="0.88"/>
+        </svg>
+        <div class="brand-model" id="lg-sub">Gerenciamento Local do Módulo SFP</div>
+      </div>
+
+      <form id="signin" method="post" action="/api/login" novalidate>
+        <div class="field">
+          <div class="field-wrap">
+            <svg class="field-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input id="user" name="user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="admin" placeholder="Usuário" required maxlength="64">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-wrap">
+            <svg class="field-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="pass" name="password" type="password" autocomplete="current-password" placeholder="Senha" required maxlength="128" autofocus>
+            <button type="button" class="eye-btn" id="toggle-pw" aria-label="Mostrar senha">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="row-opts">
+          <label class="chk"><input type="checkbox" id="rem-user" checked><span id="lg-rem">Lembrar usuário</span></label>
+          <button type="button" class="link-btn" id="btn-forgot">Esqueceu sua senha?</button>
+        </div>
+
+        <button id="signin-go" class="submit-btn" type="submit">Entrar</button>
+        <p id="signin-msg" class="err-msg" role="status"></p>
+      </form>
+
+      <div class="safe-box" id="safe-box" hidden>
+        <div id="lg-safe-txt">Acesso padrão de fábrica ou após reset: <strong>admin / admin</strong>.<br>Para entrar em Modo Seguro no firmware ODI-OSS, reconecte a energia do stick 5 vezes seguidas (~80s) para restaurar o acesso padrão sem perder sua configuração de fibra.</div>
+      </div>
+    </main>
+  </div>
+
+  <div class="foot-meta">
+    <span>ODI-OSS v1.21.0 · RTL9602C</span>
+    <span>ODI DFP-34X-2C2 GPON SFP Stick</span>
+  </div>
+
+<script>
+(function() {
+  const sel = document.getElementById('login-lang');
+  const thBtn = document.getElementById('login-theme');
+  const userIn = document.getElementById('user');
+  const passIn = document.getElementById('pass');
+  const remChk = document.getElementById('rem-user');
+  const msgEl = document.getElementById('signin-msg');
+  const safeBox = document.getElementById('safe-box');
+
+  const savedTheme = localStorage.getItem('odi_tp_theme') || 'dark';
+  document.documentElement.dataset.theme = savedTheme;
+
+  let lang = localStorage.getItem('odi_lang') || 'pt';
+
+  const applyI18n = () => {
+    const pt = lang === 'pt';
+    document.documentElement.lang = lang;
+    sel.value = lang;
+    document.title = pt ? 'Entrar — ODI DFP-34X-2C2' : 'Log In — ODI DFP-34X-2C2';
+    document.getElementById('lg-sub').textContent = pt ? 'Gerenciamento Local do Módulo SFP' : 'SFP Module Local Management';
+    userIn.placeholder = pt ? 'Usuário' : 'Username';
+    passIn.placeholder = pt ? 'Senha' : 'Password';
+    document.getElementById('lg-rem').textContent = pt ? 'Lembrar usuário' : 'Remember me';
+    document.getElementById('btn-forgot').textContent = pt ? 'Esqueceu sua senha?' : 'Forgot password?';
+    document.getElementById('signin-go').textContent = pt ? 'Entrar' : 'Log In';
+    thBtn.textContent = document.documentElement.dataset.theme === 'dark' ? (pt ? 'Claro' : 'Light') : (pt ? 'Escuro' : 'Dark');
+    document.getElementById('lg-safe-txt').innerHTML = pt
+      ? 'Acesso padrão de fábrica ou após reset: <strong>admin / admin</strong>.<br>Para entrar em Modo Seguro no firmware ODI-OSS, reconecte a energia do stick 5 vezes seguidas (~80s) para restaurar o acesso sem perder a configuração de fibra.'
+      : 'Default factory credentials: <strong>admin / admin</strong>.<br>To enter Safe Mode on ODI-OSS firmware, power-cycle the stick 5 times (~80s) to restore access without losing your fiber settings.';
+  };
+
+  sel.onchange = () => {
+    lang = sel.value;
+    try { localStorage.setItem('odi_lang', lang); } catch(e) {}
+    applyI18n();
+  };
+
+  thBtn.onclick = () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('odi_tp_theme', next); } catch(e) {}
+    applyI18n();
+  };
+
+  document.getElementById('toggle-pw').onclick = () => {
+    passIn.type = passIn.type === 'password' ? 'text' : 'password';
+  };
+
+  document.getElementById('btn-forgot').onclick = () => {
+    safeBox.hidden = !safeBox.hidden;
+  };
+
+  const savedUser = localStorage.getItem('odi_login_user');
+  if (savedUser) userIn.value = savedUser;
+
+  document.getElementById('signin').onsubmit = async (e) => {
+    e.preventDefault();
+    const u = userIn.value.trim();
+    const p = passIn.value;
+    if (!u || !p) {
+      msgEl.textContent = lang === 'pt' ? 'Informe usuário e senha.' : 'Please enter username and password.';
+      return;
+    }
+    if (remChk.checked) { try { localStorage.setItem('odi_login_user', u); } catch(e) {} }
+    else { try { localStorage.removeItem('odi_login_user'); } catch(e) {} }
+
+    if (location.protocol === 'file:') {
+      window.location.href = 'preview_odi_v1.21.0.html';
+      return;
+    }
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ user: u, password: p })
+      });
+      if (res.ok) window.location.href = '/';
+      else msgEl.textContent = lang === 'pt' ? 'Usuário ou senha inválidos.' : 'Invalid username or password.';
+    } catch (err) {
+      msgEl.textContent = lang === 'pt' ? 'Falha de conexão com o módulo SFP.' : 'Connection error with SFP module.';
+    }
+  };
+
+  applyI18n();
+})();
+</script>
+</body>
+</html>
