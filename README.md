@@ -26,6 +26,9 @@ Projeto comunitário que traz uma **interface Web moderna, responsiva e em Portu
 
 ## Visual da Interface
 
+### Tela de Login
+![Tela de Login](docs/preview_login.png)
+
 ### Mapa de Rede
 ![Mapa de Rede](docs/preview_network_map.png)
 
