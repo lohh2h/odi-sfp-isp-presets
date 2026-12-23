@@ -1,0 +1,157 @@
+[
+  {
+    "key": "vivo",
+    "name": "Vivo",
+    "color": "#9b4dff",
+    "variants": [
+      {
+        "id": "vivo_sp1",
+        "label": "Vivo 1 (SP / Telefônica)",
+        "vid": "10",
+        "pri": "0",
+        "mc": "20",
+        "ct": "PPPoE",
+        "mtu": "1492",
+        "user": "cliente@cliente",
+        "pass": "cliente",
+        "olt": "Standard ITU-T G.988"
+      },
+      {
+        "id": "vivo_sp2",
+        "label": "Vivo 2 (Ex-GVT)",
+        "vid": "600",
+        "pri": "0",
+        "mc": "601",
+        "ct": "PPPoE",
+        "mtu": "1492",
+        "user": "cliente@cliente",
+        "pass": "cliente",
+        "olt": "Huawei OLT Mode"
+      }
+    ]
+  },
+  {
+    "key": "oi",
+    "name": "Oi Fibra",
+    "color": "#ff6600",
+    "variants": [
+      {
+        "id": "oi_vtal",
+        "label": "V.tal Nacional",
+        "vid": "210",
+        "pri": "0",
+        "mc": "0",
+        "ct": "IPoE",
+        "mtu": "1500",
+        "user": "",
+        "pass": "",
+        "olt": "Huawei OLT Mode"
+      },
+      {
+        "id": "oi_bridge",
+        "label": "Bridge L2",
+        "vid": "210",
+        "pri": "0",
+        "mc": "0",
+        "ct": "Bridge",
+        "mtu": "1500",
+        "user": "",
+        "pass": "",
+        "olt": "Huawei OLT Mode"
+      }
+    ]
+  },
+  {
+    "key": "tim",
+    "name": "TIM",
+    "color": "#2b82ff",
+    "variants": [
+      {
+        "id": "tim_ipoe",
+        "label": "Rede Própria",
+        "vid": "100",
+        "pri": "0",
+        "mc": "0",
+        "ct": "IPoE",
+        "mtu": "1500",
+        "user": "",
+        "pass": "",
+        "olt": "Nokia / Alcatel Mode"
+      },
+      {
+        "id": "tim_vtal",
+        "label": "Rede V.tal",
+        "vid": "210",
+        "pri": "0",
+        "mc": "0",
+        "ct": "IPoE",
+        "mtu": "1500",
+        "user": "",
+        "pass": "",
+        "olt": "Huawei OLT Mode"
+      }
+    ]
+  },
+  {
+    "key": "claro",
+    "name": "Claro",
+    "color": "#e3262e",
+    "variants": [
+      {
+        "id": "claro_gpon",
+        "label": "Claro Fibra GPON",
+        "vid": "500",
+        "pri": "0",
+        "mc": "0",
+        "ct": "IPoE",
+        "mtu": "1500",
+        "user": "",
+        "pass": "",
+        "olt": "ZTE OLT Mode"
+      },
+      {
+        "id": "claro_bridge",
+        "label": "Bridge L2",
+        "vid": "500",
+        "pri": "0",
+        "mc": "0",
+        "ct": "Bridge",
+        "mtu": "1500",
+        "user": "",
+        "pass": "",
+        "olt": "ZTE OLT Mode"
+      }
+    ]
+  },
+  {
+    "key": "regional",
+    "name": "Regional",
+    "color": "#4acbd6",
+    "variants": [
+      {
+        "id": "reg_bridge",
+        "label": "Bridge Padrão",
+        "vid": "100",
+        "pri": "0",
+        "mc": "400",
+        "ct": "Bridge",
+        "mtu": "1500",
+        "user": "",
+        "pass": "",
+        "olt": "Standard ITU-T G.988"
+      },
+      {
+        "id": "reg_pppoe",
+        "label": "PPPoE Genérico",
+        "vid": "100",
+        "pri": "0",
+        "mc": "0",
+        "ct": "PPPoE",
+        "mtu": "1492",
+        "user": "",
+        "pass": "",
+        "olt": "Standard ITU-T G.988"
+      }
+    ]
+  }
+]
