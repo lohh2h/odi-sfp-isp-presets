@@ -1,0 +1,16 @@
+ODI DFP-34X-2C2 — Instalação da Nova Interface Web (ODI-OSS)
+============================================================
+
+Arquivos gerados nesta pasta:
+- index.html  -> Interface principal (Tema Escuro/Claro, PT-BR/EN, Presets GitHub, APIs reais do confd)
+- login.html  -> Tela de login estilo TP-Link Omada (POST /api/login)
+
+COMO TESTAR DIRETO NO SFP STICK VIA SSH/SCP (sem precisar recompilar firmware):
+1. Faça backup dos originais no stick:
+   ssh root@192.168.1.1 "cp /etc/confd/index.html /etc/confd/index.html.bak && cp /etc/confd/login.html /etc/confd/login.html.bak"
+
+2. Copie os novos arquivos para o stick:
+   scp index.html login.html root@192.168.1.1:/etc/confd/
+
+3. Acesse http://192.168.1.1 no navegador!
+   (A barra do simulador some automaticamente quando rodando via HTTP no stick.)
